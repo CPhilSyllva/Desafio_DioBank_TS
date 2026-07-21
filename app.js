@@ -1,0 +1,33 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const PeopleAccount_1 = require("./class/PeopleAccount");
+const CompanyAccount_1 = require("./class/CompanyAccount");
+const AdminAccount_1 = require("./class/AdminAccount");
+const BonusAccount_1 = require("./class/BonusAccount");
+console.log('--- 1. TESTANDO CONTA PESSOAL ---');
+const peopleAccount = new PeopleAccount_1.PeopleAccount(48779669878, 'Lucas Quirino', 1);
+console.log(`Nome: ${peopleAccount.getName()}`);
+peopleAccount.deposit(100);
+peopleAccount.withdraw(20);
+peopleAccount.getBalance();
+console.log('\n --- 2. TESTANDO CONTA EMPRESARIAL ---');
+const companyAccount = new CompanyAccount_1.CompanyAccount(55879645000106, 'DIO Tech', 1);
+console.log(`Empresa: ${companyAccount.getName()}`);
+companyAccount.deposit(500);
+companyAccount.getLoan(1000);
+companyAccount.withdraw(200);
+companyAccount.getBalance();
+console.log('\n --- 3. TESTANDO CONTA ADMIN (Admin) ---');
+const adminAccount = new AdminAccount_1.Admin('AdmVinicius', 999);
+console.log(`Adminstrador: ${adminAccount.getName()}`);
+adminAccount.deposit(300);
+adminAccount.getAdminDashboard();
+adminAccount.withdraw(30);
+adminAccount.getBalance();
+console.log('\n --- 4. TESTANDO CONTA BÔNUS (BonusAccount) ---');
+const bonusAccount = new BonusAccount_1.BonusAccount('Lucas Quirino', 30);
+console.log(`Titular: ${bonusAccount.getName()}`);
+bonusAccount.deposit(100); //deposita 100 + 10 de bônus = 110
+bonusAccount.withdraw(40);
+bonusAccount.getBalance();
+//# sourceMappingURL=app.js.map
